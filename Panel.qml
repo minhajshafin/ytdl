@@ -100,6 +100,12 @@ Panel {
   readonly property color textMuted: Color.muted
   readonly property color accentColor: Color.accent
 
+  // Dynamic Theme Corner Radii
+  readonly property int cornerRadius: Style.cornerRadius
+  readonly property int controlRadius: cornerRadius
+  readonly property int innerRadius: cornerRadius > 0 ? Math.max(0, cornerRadius - Style.space(2)) : 0
+  readonly property int badgeRadius: cornerRadius > 0 ? Math.min(cornerRadius, Style.space(4)) : 0
+
   function open() {
     root.controller.show()
     cycleTagline()
@@ -594,7 +600,7 @@ Panel {
           width: parent.width
           height: Style.space(38)
           color: root.insetBg
-          radius: Style.space(10)
+          radius: root.controlRadius
           border.color: (root.inputUrl.trim() !== "" && !Downloader.isValidUrl(root.inputUrl))
             ? Color.urgent
             : (urlField.activeFocus ? root.accentColor : root.insetBorder)
@@ -692,7 +698,7 @@ Panel {
           height: previewRow.implicitHeight + Style.space(12)
           visible: root.inputUrl.trim() !== "" && Downloader.isValidUrl(root.inputUrl) && (root.metadataLoading || root.videoTitle !== "")
           color: root.insetBg
-          radius: Style.space(8)
+          radius: root.controlRadius
           border.color: root.insetBorder
           border.width: 1
 
@@ -706,7 +712,7 @@ Panel {
             Rectangle {
               width: Style.space(56)
               height: Style.space(32)
-              radius: Style.space(4)
+              radius: root.badgeRadius
               color: Qt.rgba(0, 0, 0, 0.3)
               clip: true
 
@@ -762,7 +768,7 @@ Panel {
           width: parent.width
           height: Style.space(34)
           color: root.insetBg
-          radius: Style.space(10)
+          radius: root.controlRadius
           border.color: root.insetBorder
           border.width: 1
 
@@ -775,7 +781,7 @@ Panel {
             Rectangle {
               width: (parent.width - Style.space(4)) / 2
               height: parent.height
-              radius: Style.space(7)
+              radius: root.innerRadius
               color: root.isAudioMode ? root.activePillBg : "transparent"
 
               Text {
@@ -802,7 +808,7 @@ Panel {
             Rectangle {
               width: (parent.width - Style.space(4)) / 2
               height: parent.height
-              radius: Style.space(7)
+              radius: root.innerRadius
               color: !root.isAudioMode ? root.activePillBg : "transparent"
 
               Text {
@@ -832,7 +838,7 @@ Panel {
           width: parent.width
           height: Style.space(36)
           color: root.insetBg
-          radius: Style.space(10)
+          radius: root.controlRadius
           border.color: root.dropdownOpen ? root.accentColor : root.insetBorder
           border.width: 1
 
@@ -889,7 +895,7 @@ Panel {
               required property int index
               width: cardColumn.width
               height: Style.space(32)
-              radius: Style.space(7)
+              radius: root.innerRadius
               color: (root.isAudioMode ? root.selectedAudioIndex : root.selectedVideoIndex) === index
                 ? root.activePillBg
                 : (optMouse.containsMouse ? Qt.rgba(Color.foreground.r, Color.foreground.g, Color.foreground.b, 0.08) : root.insetBg)
@@ -939,7 +945,7 @@ Panel {
         Rectangle {
           width: parent.width
           height: Style.space(38)
-          radius: Style.space(10)
+          radius: root.controlRadius
           color: dlMouse.containsMouse ? Qt.lighter(root.activePillBg, 1.2) : root.activePillBg
           border.color: dlMouse.containsMouse ? root.accentColor : Qt.rgba(Color.foreground.r, Color.foreground.g, Color.foreground.b, 0.18)
           border.width: 1
@@ -1079,7 +1085,7 @@ Panel {
           Rectangle {
             width: parent.width
             height: Style.space(4)
-            radius: Style.space(2)
+            radius: root.badgeRadius > 0 ? Style.space(2) : 0
             color: root.insetBorder
 
             Rectangle {
@@ -1142,7 +1148,7 @@ Panel {
               width: cardColumn.width
               height: Style.space(34)
               color: root.insetBg
-              radius: Style.space(9)
+              radius: root.controlRadius
               border.color: root.insetBorder
               border.width: 1
 
@@ -1188,7 +1194,7 @@ Panel {
               width: cardColumn.width
               height: Style.space(34)
               color: recentMouse.containsMouse ? Qt.rgba(Color.foreground.r, Color.foreground.g, Color.foreground.b, 0.08) : root.insetBg
-              radius: Style.space(9)
+              radius: root.controlRadius
               border.color: root.insetBorder
               border.width: 1
 
